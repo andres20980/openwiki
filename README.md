@@ -1,5 +1,17 @@
 # OpenWiki
 
+
+---
+
+> [!NOTE]
+> **🌌 Integración Megacore (Megasoft)**
+> Este repositorio forma parte del ecosistema local de Megasoft y está configurado bajo los estándares de **Megacore**:
+> - 🛡️ **`no-mistakes`**: Calidad y pruebas automatizadas pre-push definidas en [.no-mistakes.yaml](file://./.no-mistakes.yaml).
+> - 🧠 **`codebase-memory-mcp`**: Estructurado para indexación y consulta rápida mediante el Grafo de Conocimiento del Copilot.
+
+---
+
+
 OpenWiki is a CLI that writes and maintains documentation for your codebase, built specifically for agents.
 
 ![OpenWiki](https://raw.githubusercontent.com/langchain-ai/openwiki/main/static/openwiki.png)
