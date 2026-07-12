@@ -1,11 +1,15 @@
+# Ignorar archivos de entorno locales con secretos de Megacore
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.local
+
+# Dependencias y compilaciones de Node.js
 node_modules/
 dist/
-coverage/
-
+.understand-anything/cache/
 *.log
-*.tgz
-.DS_Store
-
-.env
 *.sqlite
 status.cache
