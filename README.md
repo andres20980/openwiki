@@ -1,121 +1,116 @@
-# OpenWiki
+# 🌌 Megacore
 
+> El estándar central de gobernanza, documentación, calidad de código y base de conocimiento común para todos los repositorios de Megasoft.
+
+**Megacore** define los cimientos comunes y las herramientas transversales aplicadas a todos los proyectos de desarrollo en este entorno para asegurar que la interacción con agentes de Inteligencia Artificial (IA) y el flujo de desarrollo sigan estándares uniformes, limpios y eficientes.
+
+## 🛠️ Los 6 Pilares de Megacore y su Ecosistema (2026)
+
+El stack de **Megacore** se compone de seis pilares metodológicos, potenciados por utilidades clave de alto rendimiento ("Hype 2026") para la terminal y flujos de IA:
+
+```mermaid
+flowchart TD
+    A[Repositorio Megacore] --> B[1. no-mistakes: Git Proxy & Filtro de Slop]
+    A --> C[2. codebase-memory-mcp & Understand-Anything: Base de Conocimiento]
+    A --> D[3. openwiki & OmniRoute: Documentación & FinOps]
+    A --> E[4. open-source: Gobernanza & CRA]
+    A --> F[5. reicon: Iconos SVG Estandarizados]
+    A --> G[6. hipocampo: Memoria de Agentes de IA]
+
+    style A fill:#1a1b26,stroke:#7aa2f7,stroke-width:2px,color:#fff
+    style B fill:#24283b,stroke:#f7768e,stroke-width:1px,color:#fff
+    style C fill:#24283b,stroke:#7abc89,stroke-width:1px,color:#fff
+    style D fill:#24283b,stroke:#e0af68,stroke-width:1px,color:#fff
+    style E fill:#24283b,stroke:#bb9af7,stroke-width:1px,color:#fff
+    style F fill:#24283b,stroke:#2ac3de,stroke-width:1px,color:#fff
+    style G fill:#24283b,stroke:#9d7cd8,stroke-width:1px,color:#fff
+```
+
+### 1. 🛡️ `no-mistakes` (Git Proxy & Calidad)
+Evita la inserción de código defectuoso generado por IA ("AI slop") en las ramas principales. Intercepta los pushes (`git push no-mistakes`), levanta un entorno de trabajo aislado (*worktree* desechable) y ejecuta pipelines de validación (tests, linter, compilación) antes de propagar los cambios.
+* **Fichero de configuración:** `.no-mistakes.yaml` en la raíz del proyecto.
+* **Hype Tools de Apoyo:**
+  * **`yazi`:** Utilizado para la navegación asíncrona rápida en terminal por los directorios temporales generados por el proxy.
+  * **`bumblebee`:** Integrado para realizar auditorías automáticas de dependencias y MCPs antes de validar la subida del código.
+
+### 2. 🧠 `codebase-memory-mcp` & `Understand-Anything` (Base de Conocimiento)
+Indexa el código del repositorio en un grafo de conocimiento persistente. Permite a los agentes de IA comprender la arquitectura del proyecto, dependencias y flujos en milisegundos.
+* **Herramienta Visual:** **Understand-Anything** mapea el código por dominios de negocio y genera un cuadro de mando local interactivo en el puerto `3030`.
+* **Fichero de configuración:** `.understand-anything/config.json`
+* **Comando de inicialización:** `/understand` en el agente de IA para compilar el grafo.
+
+### 3. 📖 `openwiki` & `OmniRoute` (Documentación & FinOps)
+Genera, estructura y mantiene la documentación técnica actualizada a partir del propio código fuente y las decisiones de diseño del repositorio de forma autónoma.
+* **FinOps (Optimización):** Integrado con **OmniRoute** (local proxy en `localhost:20128`) para centralizar API keys, compilar llamadas con un 15-95% de ahorro de tokens y aplicar redirección automática de fallos (smart fallback) entre proveedores.
+* **Comando de inicialización:** `openwiki --init` o `openwiki` para chat.
+
+### 4. ⚖️ `open-source` (Gobernanza & Estándar)
+Estructura y genera los elementos de gobernanza y control de seguridad alineados con la directiva europea CRA (Cyber Resilience Act).
+* **Ficheros generados:** `LICENSE` (MIT), `CONTRIBUTING.md`, `SECURITY.md` (Español).
+* **Escaneo automático:** El script `scripts/security_audit.sh` (basado en Perplexity Bumblebee) analiza el supply-chain del repo en busca de paquetes sospechosos en una sola pasada de sólo lectura.
+
+### 5. 🎨 `reicon` (Biblioteca de Iconos Estandarizada)
+Establece una biblioteca unificada de iconos vectoriales SVG diseñados sobre una cuadrícula de 24×24px, garantizando la consistencia visual y estética en las interfaces de usuario.
+* **Uso rápido en HTML:**
+  ```html
+  <script src="https://unpkg.com/reicon/cdn/reicon.min.js"></script>
+  <re-icon icon="settings" weight="outline" size="24"></re-icon>
+  ```
+
+### 6. 🧠 `hipocampo` (Memoria de Agentes de IA)
+Implementa el estándar de memoria persistente a largo plazo para agentes autónomos. Utiliza almacenamiento PostgreSQL 17 con `pgvector` y embeddings vectoriales de Gemini para soportar una búsqueda híbrida y un sistema de memoria episódica/semántica.
 
 ---
 
-> [!NOTE]
-> **🌌 Integración Megacore (Megasoft)**
-> Este repositorio forma parte del ecosistema local de Megasoft y está configurado bajo los estándares de **Megacore**:
-> - 🛡️ **`no-mistakes`**: Calidad y pruebas automatizadas pre-push definidas en [.no-mistakes.yaml](file://./.no-mistakes.yaml).
-> - 🧠 **`codebase-memory-mcp`**: Estructurado para indexación y consulta rápida mediante el Grafo de Conocimiento del Copilot.
+## 🚀 Cómo Aplicar Megacore a un Nuevo Repositorio
+
+Para inicializar un repositorio con el estándar **Megacore**, sigue estos pasos:
+
+### Paso 1: Configurar la Gobernanza y Seguridad (`open-source`)
+1. Genera los archivos de políticas desde el agente conversacional ejecutando:
+   ```bash
+   /open-source
+   ```
+2. Realiza el primer escaneo de seguridad local para auditar dependencias y extensiones:
+   ```bash
+   ./scripts/security_audit.sh
+   ```
+
+### Paso 2: Inicializar el Grafo Visual (`Understand-Anything`)
+1. Instala el plugin en tu agente de IA y genera el grafo:
+   ```bash
+   /understand
+   ```
+2. Lanza el dashboard para explorar visualmente el repositorio:
+   ```bash
+   /understand-dashboard
+   ```
+
+### Paso 3: Configurar la Validación Pre-push (`no-mistakes`)
+1. Copia la configuración base:
+   ```bash
+   cp /home/asanchez/Code/forgejo/repositorios/megacore/.no-mistakes.yaml .
+   ```
+2. Empuja los cambios de forma segura a través del proxy:
+   ```bash
+   git push no-mistakes <rama>
+   ```
+
+### Paso 4: Inicializar la Wiki Técnica (`openwiki`)
+Lanza la generación de documentación técnica:
+```bash
+openwiki --init
+```
 
 ---
 
+## 📁 Estructura del Repositorio
 
-OpenWiki is a CLI that writes and maintains documentation for your codebase, built specifically for agents.
+* `README.md` - Este documento de referencia general.
+* `LICENSE` - Licencia MIT aplicable a los recursos del repositorio.
+* `.no-mistakes.yaml` - Configuración base y por defecto del proxy git.
+* `.understand-anything/config.json` - Configuración estándar de visualización de grafo.
+* `scripts/security_audit.sh` - Script de escaneo de seguridad local (Bumblebee).
 
-![OpenWiki](https://raw.githubusercontent.com/langchain-ai/openwiki/main/static/openwiki.png)
-
-## Install
-
-```sh
-npm install -g openwiki
-```
-
-## Quick Start
-
-Initialize OpenWiki, configure your model and API key, then generate documentation
-
-```sh
-openwiki --init
-```
-
-Then to ensure your documentation stays up-to-date, add the CI workflow for your Git provider to automatically open a PR or merge request with documentation updates:
-
-- GitHub Actions: copy [openwiki-update.yml](./examples/openwiki-update.yml) into `.github/workflows/openwiki-update.yml`.
-- GitLab CI: copy [openwiki-update.gitlab-ci.yml](./examples/openwiki-update.gitlab-ci.yml) into `.gitlab-ci.yml` or include it from your existing GitLab pipeline.
-
-## Usage
-
-Start the interactive CLI:
-
-```sh
-openwiki
-```
-
-Start OpenWiki with an initial request:
-
-```sh
-openwiki "Please generate documentation for this repository"
-```
-
-Run a single command and exit:
-
-```sh
-openwiki -p "Summarize what you can do"
-```
-
-Initialize OpenWiki:
-
-```sh
-openwiki --init
-```
-
-Update existing documentation:
-
-```sh
-openwiki --update
-```
-
-Show help:
-
-```sh
-openwiki --help
-```
-
-`openwiki` creates initial documentation in `openwiki/` when no wiki exists. If `openwiki/` already exists, it refreshes that documentation from repository changes. By default, the CLI stays open after each run so you can send follow-up messages. Use `-p` or `--print` for a one-shot non-interactive run that prints the final assistant output.
-
-`openwiki` will automatically append prompting to your `AGENTS.md` and/or `CLAUDE.md` files to instruct your coding agent to reference it when searching for context. If the file does not already exist in your repository, OpenWiki will create it for you.
-
-On the first interactive run, OpenWiki will have you configure your inference provider, API key, and LLM. You will also be able to set a LangSmith API key to trace your OpenWiki runs to a LangSmith tracing project named "openwiki" (optional).
-
-These configuration options and secrets will be saved to `~/.openwiki/.env` on your local machine.
-
-## Customizing
-
-OpenWiki supports OpenRouter, Fireworks, Baseten, OpenAI, an OpenAI-compatible provider, and Anthropic out of the box. By default, there are a few models pre-defined (GLM 5.2, Kimi K2.6, Sonnet 5, etc) but for each inference provider, OpenWiki will allow you to specify your own custom model ID.
-
-### Alternative base URLs
-
-To route the Anthropic provider at an alternative, Anthropic-compatible endpoint
-(for example a self-hosted or proxied gateway) instead of the default API, set
-`ANTHROPIC_BASE_URL` alongside `ANTHROPIC_API_KEY`:
-
-```bash
-OPENWIKI_PROVIDER=anthropic
-ANTHROPIC_API_KEY=your-key
-ANTHROPIC_BASE_URL=https://your-gateway.example.com/anthropic
-```
-
-### OpenAI-compatible endpoints
-
-The `openai-compatible` provider targets any OpenAI-compatible chat-completions
-endpoint via a required base URL. This can be used for OpenAI-compatible LLM
-endpoints like those exposed by a LiteLLM gateway when it is used as a gateway —
-letting you reach whatever upstream providers the gateway fronts through a single
-OpenAI-shaped API. Set the model ID to whatever name the gateway exposes:
-
-```bash
-OPENWIKI_PROVIDER=openai-compatible
-OPENAI_COMPATIBLE_API_KEY=your-gateway-key
-OPENAI_COMPATIBLE_BASE_URL=https://your-gateway.example.com/v1
-OPENWIKI_MODEL_ID=your-gateway-model-name
-```
-
-Base URLs (and all credentials) can be set in your environment or stored in `~/.openwiki/.env`.
-
-If there's an inference provider or model you'd like to see added, please open a PR!
-
-## Contributing
-
-Contributions are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a PR. We intentionally keep PRs tightly scoped to one change each, and PRs that bundle unrelated changes may be closed with a request to split them.
+---
+*Megacore - Automatizando y estandarizando la calidad del software en Megasoft.*
