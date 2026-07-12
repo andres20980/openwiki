@@ -1,129 +1,135 @@
-# 🌌 Megacore
+# 📖 openwiki - Agente Inteligente de Documentación
 
-> El estándar central de gobernanza, documentación, calidad de código y base de conocimiento común para todos los repositorios de Megasoft.
+`openwiki` es una potente herramienta de línea de comandos (CLI) impulsada por agentes autónomos de IA (`DeepAgents`) diseñada para analizar, generar y mantener de forma totalmente automatizada la documentación de cualquier base de código. 
 
-**Megacore** define los cimientos comunes y las herramientas transversales aplicadas a todos los proyectos de desarrollo en este entorno para asegurar que la interacción con agentes de Inteligencia Artificial (IA) y el flujo de desarrollo sigan estándares uniformes, limpios y eficientes.
-
-## 🛠️ Los 6 Pilares de Megacore y su Ecosistema (2026)
-
-El stack de **Megacore** se compone de seis pilares metodológicos, potenciados por utilidades clave de alto rendimiento ("Hype 2026") para la terminal y flujos de IA:
-
-```mermaid
-flowchart TD
-    A[Repositorio Megacore] --> B[1. no-mistakes: Git Proxy & Filtro de Slop]
-    A --> C[2. codebase-memory-mcp & Understand-Anything: Base de Conocimiento]
-    A --> D[3. openwiki & OmniRoute: Documentación & FinOps]
-    A --> E[4. open-source: Gobernanza & CRA]
-    A --> F[5. lucide: Iconografía Estandarizada]
-    A --> G[6. mem0: Memoria de Agentes de IA]
-
-    style A fill:#1a1b26,stroke:#7aa2f7,stroke-width:2px,color:#fff
-    style B fill:#24283b,stroke:#f7768e,stroke-width:1px,color:#fff
-    style C fill:#24283b,stroke:#7abc89,stroke-width:1px,color:#fff
-    style D fill:#24283b,stroke:#e0af68,stroke-width:1px,color:#fff
-    style E fill:#24283b,stroke:#bb9af7,stroke-width:1px,color:#fff
-    style F fill:#24283b,stroke:#2ac3de,stroke-width:1px,color:#fff
-    style G fill:#24283b,stroke:#9d7cd8,stroke-width:1px,color:#fff
-```
-
-### 1. 🛡️ `no-mistakes` (Git Proxy & Calidad)
-Evita la inserción de código defectuoso generado por IA ("AI slop") en las ramas principales. Intercepta los pushes (`git push no-mistakes`), levanta un entorno de trabajo aislado (*worktree* desechable) y ejecuta pipelines de validación (tests, linter, compilación) antes de propagar los cambios.
-* **Fichero de configuración:** `.no-mistakes.yaml` en la raíz del proyecto.
-* **Hype Tools de Apoyo:**
-  * **`yazi`:** Utilizado para la navegación asíncrona rápida en terminal por los directorios temporales generados por el proxy.
-  * **`bumblebee`:** Integrado para realizar auditorías automáticas de dependencias y MCPs antes de validar la subida del código.
-
-### 2. 🧠 `codebase-memory-mcp` & `Understand-Anything` (Base de Conocimiento)
-Indexa el código del repositorio en un grafo de conocimiento persistente. Permite a los agentes de IA comprender la arquitectura del proyecto, dependencias y flujos en milisegundos.
-* **Herramienta Visual:** **Understand-Anything** mapea el código por dominios de negocio y genera un cuadro de mando local interactivo en el puerto `3030`.
-* **Fichero de configuración:** `.understand-anything/config.json`
-* **Comando de inicialización:** `/understand` en el agente de IA para compilar el grafo.
-
-### 3. 📖 `openwiki` & `OmniRoute` (Documentación & FinOps)
-Genera, estructura y mantiene la documentación técnica actualizada a partir del propio código fuente y las decisiones de diseño del repositorio de forma autónoma.
-* **FinOps (Optimización):** Integrado con **OmniRoute** (local proxy en `localhost:20128`) para centralizar API keys, compilar llamadas con un 15-95% de ahorro de tokens y aplicar redirección automática de fallos (smart fallback) entre proveedores.
-* **Comando de inicialización:** `openwiki --init` o `openwiki` para chat.
-
-### 4. ⚖️ `open-source` (Gobernanza & Estándar)
-Estructura y genera los elementos de gobernanza y control de seguridad alineados con la directiva europea CRA (Cyber Resilience Act).
-* **Ficheros generados:** `LICENSE` (MIT), `CONTRIBUTING.md`, `SECURITY.md` (Español).
-* **Escaneo automático:** El script `scripts/security_audit.sh` (basado en Perplexity Bumblebee) analiza el supply-chain del repo en busca de paquetes sospechosos en una sola pasada de sólo lectura.
-
-### 5. 🎨 `lucide` (Iconografía Estandarizada)
-Establece a **Lucide Icons** como la biblioteca unificada de iconos vectoriales SVG para todos los frontends del ecosistema. Reemplaza cualquier conjunto personalizado de iconos por una solución ligera, modular, mantenida por la comunidad y compatible con tree-shaking.
-* **Integración rápida (HTML):**
-  ```html
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <i data-lucide="settings"></i>
-  <script>lucide.createIcons();</script>
-  ```
-* **Integración en Frameworks:** Usar paquetes nativos como `lucide-react`, `lucide-vue-next` y `lucide-svelte`.
-
-### 6. 🧠 `mem0` (Memoria Inteligente de Agentes de IA)
-Implementa el estándar de memoria persistente y auto-correctiva a largo plazo para agentes autónomos. Reemplaza la infraestructura de base de datos de `hipocampo` por **Mem0**, que autogestiona la incorporación, actualización y depuración de recuerdos de forma híbrida (Vector + Graph + KV).
-* **Fichero de configuración:** `mem0.yaml` en la raíz del proyecto.
-* **Integración en Python:**
-  ```python
-  from mem0 import Memory
-  memory = Memory.from_config("mem0.yaml")
-  memory.add("El usuario prefiere respuestas en español", user_id="andres")
-  ```
+Olvídate de la documentación obsoleta: `openwiki` escanea el repositorio, asimila su arquitectura y mantiene el Wiki de tu proyecto siempre actualizado y sincronizado con cada cambio del código fuente.
 
 ---
 
-## 🚀 Cómo Aplicar Megacore a un Nuevo Repositorio
+## 🎯 Descripción General
 
-Para inicializar un repositorio con el estándar **Megacore**, sigue estos pasos:
+`openwiki` actúa como un redactor técnico virtual integrado directamente en tu flujo de trabajo de desarrollo. Utilizando agentes cognitivos avanzados basados en arquitecturas de grafos (`LangGraph`), el CLI es capaz de:
 
-### Paso 1: Configurar la Gobernanza y Seguridad (`open-source`)
-1. Genera los archivos de políticas desde el agente conversacional ejecutando:
-   ```bash
-   /open-source
-   ```
-2. Realiza el primer escaneo de seguridad local para auditar dependencias y extensiones:
-   ```bash
-   ./scripts/security_audit.sh
-   ```
+*   **Comprender el contexto de tu código:** Analiza lenguajes, frameworks, APIs y dependencias para estructurar la documentación de manera lógica.
+*   **Actualizaciones incrementales e inteligentes:** Detecta qué partes de la base de código han cambiado para reescribir o complementar exclusivamente las secciones de la documentación afectadas.
+*   **Interfaz interactiva rica:** Emplea una UI moderna directamente en tu terminal construida con React e Ink, facilitando la configuración, el diagnóstico y el seguimiento del estado del agente en tiempo real.
+*   **Automatización total en CI/CD:** Se ejecuta de forma desasistida en pipelines de integración continua (como GitHub Actions o GitLab CI) para que la Wiki se actualice automáticamente con cada fusión a la rama principal.
 
-### Paso 2: Inicializar el Grafo Visual (`Understand-Anything`)
-1. Instala el plugin en tu agente de IA y genera el grafo:
-   ```bash
-   /understand
-   ```
-2. Lanza el dashboard para explorar visualmente el repositorio:
-   ```bash
-   /understand-dashboard
-   ```
+---
 
-### Paso 3: Configurar la Validación Pre-push (`no-mistakes`)
-1. Copia la configuración base:
-   ```bash
-   cp /home/asanchez/Code/forgejo/repositorios/megacore/.no-mistakes.yaml .
-   ```
-2. Empuja los cambios de forma segura a través del proxy:
-   ```bash
-   git push no-mistakes <rama>
-   ```
+## 🛠️ Tecnologías y Librerías Utilizadas
 
-### Paso 4: Inicializar la Wiki Técnica (`openwiki`)
-Lanza la generación de documentación técnica:
+El núcleo del proyecto se asienta sobre las siguientes tecnologías y dependencias clave:
+
+*   **Entorno de Ejecución:** Node.js (versión 20 o superior).
+*   **Lenguaje de Programación:** TypeScript para un desarrollo robusto y tipado estricto.
+*   **Tecnología de Agentes de IA:**
+    *   `deepagents`: Framework para la orquestación de agentes autónomos.
+    *   `langchain` & `@langchain/core`: Integración de flujos de trabajo con Modelos de Lenguaje de Gran Escala (LLMs).
+    *   `@langchain/langgraph-checkpoint-sqlite`: Persistencia del estado y memoria del agente de documentación en bases de datos SQLite locales.
+    *   Proveedores soportados: Anthropic (`@langchain/anthropic`), OpenAI (`@langchain/openai`) y OpenRouter (`@langchain/openrouter`).
+*   **Interfaz de Usuario de Terminal (CLI):** 
+    *   `ink` & `react`: Renderizado de componentes interactivos basados en React en la propia línea de comandos.
+*   **Pruebas unitarias y de integración:** `vitest` con soporte para reporte de cobertura mediante `@vitest/coverage-v8`.
+
+---
+
+## 📁 Estructura de Carpetas
+
+La arquitectura del proyecto está organizada de forma modular de la siguiente manera:
+
+*   **`src/`**: Código fuente de la aplicación.
+    *   **`agent/`**: Lógica de inteligencia artificial. Define los prompts de sistema (`prompt.ts`), los esquemas de flujo del agente (`index.ts`), los tipos (`types.ts`) y utilidades operativas (`utils.ts`).
+    *   **`cli.tsx`**: Punto de entrada interactivo del CLI construido con Ink y React.
+    *   **`commands.ts`**: Definición de los comandos del CLI y las tareas de automatización de mantenimiento de wikis.
+    *   **`credentials.tsx` & `env.ts`**: Gestión, validación y almacenamiento seguro de credenciales y variables de entorno.
+    *   **`startup.ts`**: Orquestación y verificación inicial del sistema durante el arranque.
+    *   **`diagnostics.ts` & `fs-errors.ts`**: Manejo de errores y autodiagnósticos de lectura/escritura en el sistema de archivos del repositorio.
+*   **`examples/`**: Flujos de trabajo listos para usar en tus pipelines de CI/CD.
+    *   `openwiki-update.yml`: Workflow para GitHub Actions.
+    *   `openwiki-update.gitlab-ci.yml`: Plantilla para GitLab CI.
+*   **`scripts/`**: Utilidades y scripts bash de mantenimiento del entorno.
+*   **`test/`**: Suite exhaustiva de pruebas unitarias utilizando Vitest, que valida la robustez de los comandos, la detección de errores y el procesado de prompts.
+
+---
+
+## 🚀 Instalación y Ejecución Local
+
+### Requisitos Previos
+
+Asegúrate de tener instalados los siguientes componentes:
+*   [Node.js](https://nodejs.org/) (v20 o superior)
+*   [pnpm](https://pnpm.io/) (v10 o superior)
+
+### 1. Clonar e Instalar Dependencias
+
+Clona el repositorio e instala todas las dependencias del espacio de trabajo utilizando `pnpm`:
+
 ```bash
-openwiki --init
+git clone <url-del-repositorio>
+cd openwiki
+pnpm install
+```
+
+### 2. Configurar Variables de Entorno
+
+Copia el archivo de variables de entorno de ejemplo y configúralo con tus credenciales de IA correspondientes:
+
+```bash
+cp .env.example .env
+```
+
+Abre el archivo `.env` y define tu proveedor de IA preferido junto con su clave de API:
+
+```env
+OPENAI_API_KEY=tu_openai_key
+# o bien
+ANTHROPIC_API_KEY=tu_anthropic_key
+# o bien
+OPENROUTER_API_KEY=tu_openrouter_key
+```
+
+### 3. Ejecución en Entorno de Desarrollo
+
+Para ejecutar el CLI directamente en caliente sobre tu base de código sin necesidad de compilarlo previamente:
+
+```bash
+pnpm run dev
+```
+
+### 4. Compilación y Despliegue de Producción
+
+Para compilar el proyecto a código JavaScript optimizado de Node.js:
+
+```bash
+# Limpia compilaciones anteriores y genera los artefactos en /dist
+pnpm run build
+
+# Ejecuta el CLI compilado en producción
+pnpm run start
+```
+
+### 5. Suite de Pruebas
+
+Para validar el correcto funcionamiento de todos los módulos y utilidades del agente:
+
+```bash
+# Ejecutar los tests con Vitest
+pnpm test
+
+# Obtener informe detallado de cobertura de código
+pnpm run coverage
 ```
 
 ---
 
-## 📁 Estructura del Repositorio
+## ⚙️ Gobernanza del Proyecto
 
-* `README.md` - Este documento de referencia general.
-* `LICENSE` - Licencia MIT aplicable a los recursos del repositorio.
-* `.no-mistakes.yaml` - Configuración base y por defecto del proxy git.
-* `.understand-anything/config.json` - Configuración estándar de visualización de grafo.
-* `scripts/security_audit.sh` - Script de escaneo de seguridad local (Bumblebee).
-* `mem0.yaml` - Configuración estándar de memoria inteligente para agentes.
-* `AGENTS.md` - Contexto, comandos y directivas operativas estandarizadas para agentes de IA de código.
-* `Dockerfile` - Configuración de contenedor Docker de producción multi-etapa.
-* `nginx.conf` - Configuración del servidor web Nginx optimizado para contenido estático.
+Este repositorio cuenta con rigurosos controles de calidad automatizados para garantizar la estabilidad del software antes de cada publicación:
+
+*   **Validaciones Pre-commit:** Usamos `Lefthook` junto con `Biome` y `Prettier` para formatear, analizar la sintaxis y aplicar reglas de linteo de forma ultrarrápida antes de que el código sea confirmado en Git.
+*   **Auditoría de Seguridad:** El script `scripts/security_audit.sh` permite ejecutar un análisis estático de dependencias y secretos locales a través de Bumblebee.
+*   **Protección del Repositorio:** El archivo `.no-mistakes.yaml` actúa como puerta de enlace de validación, impidiendo la integración de código que no supere satisfactoriamente la batería de pruebas y checks de tipado.
 
 ---
 *Megacore - Automatizando y estandarizando la calidad del software en Megasoft.*
