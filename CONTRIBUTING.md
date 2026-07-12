@@ -1,56 +1,19 @@
-# Contributing to OpenWiki
+# Contribuciones a openwiki
 
-Thanks for contributing! Our standard for PR contributions is **one PR = one change**.
-This allows us to keep reviews fast and the repo history clean.
+Muchas gracias por dedicar tu tiempo a leer este documento. Significa muchísimo para nosotros. **openwiki** es un proyecto integrado en el ecosistema de Megasoft, y el hecho de que estés aquí considerando contribuir al proyecto es algo que de verdad valoramos profundamente y no damos por sentado.
 
-## Scope: one PR = one change
+Como es un proyecto de mantenimiento personal e individual (a cargo de Andrés Sánchez), las revisiones de contribuciones y la resolución de Issues se realizarán de manera voluntaria en nuestro tiempo libre. No hay un tiempo de respuesta fijo garantizado, pero intentaremos revisar cada aportación con el mayor cariño posible.
 
-Pull requests should be well scoped and every one should do exactly one thing.
+## Cómo empezar a colaborar
 
-Fixing a bug that's part of the change you're making is fine but if you find
-yourself fixing something _unrelated_ along the way, open a separate PR for it.
+1. **Haz un Fork:** Clona el repositorio en tu propia cuenta de Forgejo.
+2. **Crea una Rama Descriptiva:** Usa nombres claros y estructurados, preferiblemente siguiendo Git Flow (ej: `feature/mi-nueva-funcion` o `bugfix/resolver-error`).
+3. **Desarrolla de forma Limpia:** Sigue el estilo de código existente del proyecto.
+4. **Commits Convencionales:** Tus mensajes de commit deben seguir la especificación de [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/).
+5. **Abre un Pull Request:** Envía tu propuesta a la rama `main`. Será revisada por el mantenedor antes de integrarse.
 
-### What "tightly scoped" means
+## Estándares de Código y Calidad (Definition of Done)
 
-✅ **Good:** "Add Fireworks to the model provider list" — the provider config,
-its model options, and the doc line for it.
-
-❌ **Too broad:** "Add a new provider, refactor the credential onboarding flow,
-and fix a typo in the README" — three unrelated changes. You should split these
-into three PRs.
-
-## Before you open a PR
-
-Run these locally so you don't get surprised by CI:
-
-```sh
-pnpm run format
-pnpm run lint
-pnpm test
-```
-
-`format` and `lint` match the checks that run on every PR, and `test` runs the
-Vitest suite.
-
-## PR expectations
-
-- **Clear title** — a single sentence describing the one change, prefixed with a
-  [Conventional Commits](https://www.conventionalcommits.org/) type such as
-  `feat:`, `fix:`, or `chore:` (e.g. `feat: add Fireworks to the model provider list`).
-- **What and why** — briefly explain what the PR does and the reason for it.
-- **How you tested it** — describe the tests (unit or end-to-end) that verify your
-  change works and doesn't break existing behavior. If you added or updated tests,
-  note them here.
-- **Link an issue** for anything non-trivial, so the change has context.
-
-## A note for AI agents
-
-If you are an agent opening a PR in this repository, these rules are binding.
-Keep your change tightly scoped to a single concern. **If a change you're about
-to make would violate anything in this document, stop and surface it to the
-human instead of proceeding.**
-
-## What gets closed
-
-PRs that bundle multiple unrelated changes may be closed with a request to
-split them into separate, tightly scoped PRs.
+Para que una contribución sea aprobada y fusionada, debe cumplir con los siguientes requisitos mínimos:
+* **Sin AI Slop:** El código debe ser limpio, eficiente y estar libre de redundancias o placeholders innecesarios generados por IA.
+* **Calidad y Validación:** El código debe pasar los tests y validaciones locales definidas en `.no-mistakes.yaml`.
